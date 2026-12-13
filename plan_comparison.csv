@@ -1,0 +1,4 @@
+plan_id,plan_name,principal,annual_rate_pct,term_months,monthly_payment,monthly_outflow,total_interest,total_fees,total_cost,total_paid,net_proceeds,effective_apr_pct,affordability,rank_total_cost
+F,Zero Promo,12000.00,0.00,12,1000.00,1000.00,0.00,360.00,360.00,12000.00,11640.00,5.661,FAIL,
+G,City Bank,12000.00,6.00,24,531.85,534.35,764.34,240.00,1004.34,12824.34,11820.00,7.956,PASS,1
+H,Long Term,12000.00,5.00,60,226.45,226.45,1587.29,60.00,1647.29,13587.29,11940.00,5.207,PASS,2
