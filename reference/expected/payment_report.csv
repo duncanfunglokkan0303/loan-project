@@ -1,0 +1,22 @@
+row_no,payment_id,loan_id,installment_no,amount_paid,amount_due,difference,ratio,status,reason
+1,P001,L001,1,888.49,888.49,0.00,1.0000,MATCH,within $0.01 of amount due
+2,P002,L001,2,888.49,888.49,0.00,1.0000,MATCH,within $0.01 of amount due
+3,P003,L002,1,766.23,766.23,0.00,1.0000,MATCH,within $0.01 of amount due
+4,P004,L002,2,727.91,766.23,-38.32,0.9500,REVIEW,differs from amount due; ratio inside 0.5-2.0
+5,P005,L003,1,368.48,368.48,0.00,1.0000,MATCH,within $0.01 of amount due
+6,P006,L003,2,365.48,368.48,-3.00,0.9919,REVIEW,differs from amount due; ratio inside 0.5-2.0
+7,P007,L004,1,7800.00,7800.00,0.00,1.0000,MATCH,within $0.01 of amount due
+8,P008,L004,2,7800.00,7800.00,0.00,1.0000,MATCH,within $0.01 of amount due
+9,P009,L004,5,893000.00,7800.00,885200.00,114.4872,FLAG,ratio outside 0.5-2.0
+10,P010,L005,1,881.64,881.64,0.00,1.0000,MATCH,within $0.01 of amount due
+11,P011,L005,3,969.80,881.64,88.16,1.1000,REVIEW,differs from amount due; ratio inside 0.5-2.0
+12,P012,L006,11,1000.00,1000.00,0.00,1.0000,MATCH,within $0.01 of amount due
+13,P013,L006,12,201000.00,201000.00,0.00,1.0000,MATCH,within $0.01 of amount due
+14,P014,L001,3,100.00,888.49,-788.49,0.1126,FLAG,ratio outside 0.5-2.0
+15,P015,L001,4,8884.90,888.49,7996.41,10.0000,FLAG,ratio outside 0.5-2.0
+16,P016,L999,1,500.00,,,,REJECT,unknown loan_id
+17,P017,L002,37,700.00,,,,REJECT,installment_no outside 1..term
+18,P018,L003,3,,,,,REJECT,missing or non-numeric amount
+19,P019,L005,4,-550.00,,,,REJECT,non-positive amount
+20,P020,L004,24,1047800.00,1047800.00,0.00,1.0000,MATCH,within $0.01 of amount due
+21,P005,L003,5,368.48,,,,REJECT,duplicate payment_id

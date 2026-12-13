@@ -1,0 +1,6 @@
+plan_id,plan_name,principal,annual_rate_pct,term_months,monthly_payment,monthly_outflow,total_interest,total_fees,total_cost,total_paid,net_proceeds,effective_apr_pct,affordability,rank_total_cost
+A,Bank Standard,20000.00,8.00,36,626.73,626.73,2562.18,200.00,2762.18,22562.18,19800.00,8.684,PASS,1
+B,Credit Union,20000.00,7.00,48,478.92,478.92,2988.39,400.00,3388.39,22988.39,19600.00,8.047,PASS,3
+C,Online Lender,20000.00,5.50,60,382.02,387.02,2921.39,1100.00,4021.39,23221.39,19200.00,7.751,PASS,4
+D,Fintech Short,20000.00,9.50,24,918.29,918.29,2038.96,0.00,2038.96,22038.96,20000.00,9.500,FAIL,
+E,Promo Low Rate,20000.00,3.90,60,367.43,367.43,2045.71,1200.00,3245.71,22045.71,18800.00,6.453,PASS,2
