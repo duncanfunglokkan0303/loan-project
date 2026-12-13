@@ -1,0 +1,9 @@
+row_no,payment_id,loan_id,installment_no,amount_paid,amount_due,difference,ratio,status,reason
+1,Q001,M001,1,1000.00,1000.00,0.00,1.0000,MATCH,within $0.01 of amount due
+2,Q002,M001,2,100000.00,1000.00,99000.00,100.0000,FLAG,ratio outside 0.5-2.0
+3,Q003,M002,3,3010.00,3010.00,0.00,1.0000,MATCH,within $0.01 of amount due
+4,Q004,M002,12,303010.00,303010.00,0.00,1.0000,MATCH,within $0.01 of amount due
+5,Q005,M003,5,480.00,519.21,-39.21,0.9245,REVIEW,differs from amount due; ratio inside 0.5-2.0
+6,Q006,M004,1,250.00,,,,REJECT,unknown loan_id
+7,Q007,M003,19,520.00,,,,REJECT,installment_no outside 1..term
+8,Q008,M001,3,1000.00,1000.00,0.00,1.0000,MATCH,within $0.01 of amount due
