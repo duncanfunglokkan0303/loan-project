@@ -1,0 +1,3 @@
+loan_id,repayment_type,principal,annual_rate_pct,term_months,monthly_fee
+L001,amortizing,12000,12.0,12,0.00
+L002,interest_only,100000,6.0,12,0.00

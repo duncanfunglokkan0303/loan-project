@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "description": "Frozen classification rules for the loan payment batch checker (loan-plan-payment-check-team). Every rule value traces to the data dictionary (data_dictionary.md). Status rules are applied in the listed order (REJECT -> MATCH -> REVIEW -> FLAG); first match wins.",
+  "source": {
+    "document": "data_dictionary.md (rules 9 and 10, with rules 1-2 as supporting payment formulas)",
+    "rules_referenced": [1, 2, 9, 10]
+  },
+  "tolerance": {
+    "value": 0.01,
+    "unit": "USD",
+    "meaning": "MATCH requires |amount_paid - amount_due| <= tolerance",
+    "comparison": "inclusive (<=)",
+    "source_rule": 10
+  },
+  "review_band": {
+    "min": 0.5,
+    "max": 2.0,
+    "unit": "ratio of amount_paid / amount_due (dimensionless)",
+    "meaning": "REVIEW applies when the row is not a MATCH and min <= paid/due <= max",
+    "bounds": "inclusive on both ends",
+    "source_rule": 10
+  },
+  "reject_conditions": [
+    {
+      "id": "duplicate_payment_id",
+      "condition": "second or later occurrence of the same payment_id within the batch (first occurrence is not rejected on this ground)",
+      "source_rule": 10
+    },
+    {
+      "id": "unknown_loan_id",
+      "condition": "loan_id does not exist in loans.csv",
+      "source_rule": 10
+    },
+    {
+      "id": "installment_out_of_range",
+      "condition": "installment_no is outside 1..term_months for the loan",
+      "source_rule": 10
+    },
+    {
+      "id": "invalid_amount",
+      "condition": "amount_paid is blank, non-numeric, zero, or negative",
+      "source_rule": 10
+    }
+  ],
+  "amount_due": {
+    "note": "Compute amount due per loan installment using the loan's principal (P), annual_rate_pct, term_months (n), monthly_fee, and repayment_type from loans.csv. Keep full precision during computation; round only for display.",
+    "monthly_rate": {
+      "formula": "r = annual_rate_pct / 12 / 100",
+      "source_rule": 1
+    },
+    "level_payment": {
+      "formula": "PMT = P * r / (1 - (1 + r)^-n)",
+      "zero_rate_fallback": "if r == 0 then PMT = P / n",
+      "variables": "P = principal, r = monthly_rate, n = term_months",
+      "source_rule": 2
+    },
+    "amortizing": {
+      "condition": "repayment_type == 'amortizing' (level payment)",
+      "formula": "amount_due_k = PMT + monthly_fee for every installment k (k = 1..n)",
+      "source_rule": 9
+    },
+    "interest_only": {
+      "condition": "repayment_type == 'interest_only' (interest each month; principal repaid with the last installment)",
+      "formula_regular": "amount_due_k = P * r + monthly_fee for k < n",
+      "formula_final": "amount_due_n = P * r + monthly_fee + P for k = n",
+      "source_rule": 9
+    }
+  },
+  "status_classification": {
+    "order": ["REJECT", "MATCH", "REVIEW", "FLAG"],
+    "note": "Checked in this order; first match wins. For a REJECT row no amount_due is computed, so amount_due, difference and ratio are left blank in the report.",
+    "rules": [
+      {
+        "status": "REJECT",
+        "condition": "any reject_condition listed above is true (duplicate payment_id on 2nd+ occurrence, unknown loan_id, installment_no out of range, or invalid amount_paid)",
+        "amount_due_computed": false,
+        "source_rule": 10
+      },
+      {
+        "status": "MATCH",
+        "condition": "|amount_paid - amount_due| <= tolerance (0.01)",
+        "amount_due_computed": true,
+        "source_rule": 10
+      },
+      {
+        "status": "REVIEW",
+        "condition": "not a MATCH and 0.5 <= amount_paid / amount_due <= 2.0",
+        "amount_due_computed": true,
+        "source_rule": 10
+      },
+      {
+        "status": "FLAG",
+        "condition": "amount_paid / amount_due > 2.0 or amount_paid / amount_due < 0.5",
+        "amount_due_computed": true,
+        "source_rule": 10
+      }
+    ]
+  }
+}

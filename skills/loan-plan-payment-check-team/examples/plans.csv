@@ -1,0 +1,3 @@
+plan_id,plan_name,principal,annual_rate_pct,term_months,upfront_fee_pct,monthly_fee
+A,Short Term,2000,8.0,12,0.0,0.00
+B,Long Term,2000,8.0,24,0.0,2.00

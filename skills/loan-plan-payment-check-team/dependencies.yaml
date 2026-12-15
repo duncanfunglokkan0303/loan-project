@@ -1,0 +1,62 @@
+# dependencies.yaml — Swarm Skill startup dependency check
+#
+# Agent reads this file in SKILL.md Workflow Step 0 (pre-flight).
+# Each entry is checked. Results are reported to the user, who decides go/no-go.
+#
+# THIS FILE IS POPULATED FROM STAGE 2 AUTO-MATCHING RESULTS.
+# Local skill scan performed during authoring: the installed skills
+# (agent-creator, baoyu-image-gen, docx-pro, huawei-cloud-maas-setup,
+# local-doc-ocr, pdf-extraction, plugin-creator, pptx-generator,
+# rsi-program-dataset-creator, skill-creator, skill-creator-normal,
+# skill-omni-creation, swarmskill-creator, xlsx) are authoring/formatting
+# tools, none of which apply to stdlib-only offline loan math.
+# -> `skills: []` after confirming no matches.
+
+# Required data inputs (configurable paths, defaults relative to the skill
+# folder; the columns are the required CSV schema the scripts expect).
+data:
+  - name: plans.csv
+    required: true
+    purpose: "Stage 2 input: repayment plans. Columns: plan_id, plan_name, principal, annual_rate_pct, term_months, upfront_fee_pct, monthly_fee."
+  - name: affordability.csv
+    required: true
+    purpose: "Stage 2 input: affordability. Columns: borrower_id, monthly_net_income, max_payment_share_pct (cap = income x share / 100)."
+  - name: loans.csv
+    required: true
+    purpose: "Stage 3 input: existing loans. Columns: loan_id, repayment_type (amortizing|interest_only), principal, annual_rate_pct, term_months, monthly_fee."
+  - name: payment_batch.csv
+    required: true
+    purpose: "Stage 3 input: payments to check. Columns: payment_id, loan_id, installment_no, payment_date, amount_paid (may be blank/invalid in some rows on purpose)."
+  - name: rules.json
+    required: true
+    purpose: "Frozen classification rules: tolerance 0.01, REVIEW band 0.5-2.0, REJECT conditions, amount-due rules (data_dictionary.md rules 9-10)."
+
+skills:
+  # --- Local skills (discovered in Stage 2 auto-matching) ---
+  # None of the installed skills apply: the workflow is stdlib-only, offline
+  # loan math plus CSV/Markdown outputs. Confirmed by scanning the local
+  # skills list — `[]` means "checked, confirmed none".
+  []
+
+tools:
+  # --- Local tools (probed in Stage 2 auto-matching) ---
+  - name: python3
+    source: local
+    required: true
+    purpose: "Runs the stdlib-only offline workflow: scripts/manifest.py (build/verify), scripts/compare_plans.py (Stage 2), scripts/check_payments.py (Stage 3), and the reviewer's independent stdlib implementation."
+  - name: scripts/manifest.py
+    source: local
+    required: true
+    purpose: "Builds/verifies the frozen manifest (SHA-256 of plans + affordability + loans + payment batch + rules); the manifest-freeze gate that both stage scripts enforce."
+  - name: scripts/compare_plans.py
+    source: local
+    required: true
+    purpose: "Stage 2 checker (rules 1-8): plan comparison, schedules, plan-comparison.md; refuses to run when the manifest hash or any input hash drifts."
+  - name: scripts/check_payments.py
+    source: local
+    required: true
+    purpose: "Stage 3 checker (rules 9-10): payment_report.csv with one row per batch row; refuses to run when the manifest hash or any input hash drifts."
+  - name: checks/check_outputs.py
+    source: local
+    required: false
+    purpose: "Packaged independent checker (copied verbatim from the project reference); the Reviewer may use its method as a model for its own from-scratch recompute, never the Worker's scripts."
