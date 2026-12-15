@@ -1,0 +1,9 @@
+row_no,payment_id,loan_id,installment_no,amount_paid,amount_due(review),difference(review),ratio(review),status(review),reason(review)
+1,Q001,M001,1,1000.00,1000.0000,0.0000,1.0000,MATCH,|paid-due| <= 0.01
+2,Q002,M001,2,100000.00,1000.0000,99000.0000,100.0000,FLAG,paid/due outside 0.5..2.0
+3,Q003,M002,3,3010.00,3010.0000,0.0000,1.0000,MATCH,|paid-due| <= 0.01
+4,Q004,M002,12,303010.00,303010.0000,0.0000,1.0000,MATCH,|paid-due| <= 0.01
+5,Q005,M003,5,480.00,519.2149,-39.2149,0.9245,REVIEW,0.5 <= paid/due <= 2.0
+6,Q006,M004,1,250.00,,,,REJECT,unknown loan_id 'M004'
+7,Q007,M003,19,520.00,,,,REJECT,installment_no 19 outside 1..18
+8,Q008,M001,3,1000.00,1000.0000,0.0000,1.0000,MATCH,|paid-due| <= 0.01

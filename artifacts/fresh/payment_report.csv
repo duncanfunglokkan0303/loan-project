@@ -1,0 +1,9 @@
+row_no,payment_id,loan_id,installment_no,amount_paid,amount_due,difference,ratio,status,reason
+1,Q001,M001,1,1000.00,1000.0000,0.0000,1.00,MATCH,MATCH: |amount_paid - amount_due| = 0.0000 <= tolerance 0.01
+2,Q002,M001,2,100000.00,1000.0000,99000.0000,100.00,FLAG,FLAG: ratio paid/due = 100.00 outside 0.5..2.0
+3,Q003,M002,3,3010.00,3010.0000,0.0000,1.00,MATCH,MATCH: |amount_paid - amount_due| = 0.0000 <= tolerance 0.01
+4,Q004,M002,12,303010.00,303010.0000,0.0000,1.00,MATCH,MATCH: |amount_paid - amount_due| = 0.0000 <= tolerance 0.01
+5,Q005,M003,5,480.00,519.2149,-39.2149,0.92,REVIEW,REVIEW: not a match; ratio paid/due = 0.92 within 0.5..2.0
+6,Q006,M004,1,250.00,,,,REJECT,REJECT: unknown loan_id 'M004'
+7,Q007,M003,19,520.00,,,,REJECT,REJECT: installment_no 19 outside 1..18 for loan M003
+8,Q008,M001,3,1000.00,1000.0000,0.0000,1.00,MATCH,MATCH: |amount_paid - amount_due| = 0.0000 <= tolerance 0.01

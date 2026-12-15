@@ -1,0 +1,4 @@
+plan_id,monthly_payment,monthly_outflow,total_interest,total_fees,total_cost,total_paid,net_proceeds,effective_apr_pct(review),affordability(review)
+F,1000.0000,1000.0000,0.0000,360.0000,360.0000,12000.0000,11640.0000,5.6609,FAIL
+G,531.8473,534.3473,764.3358,240.0000,1004.3358,12824.3358,11820.0000,7.9556,PASS
+H,226.4548,226.4548,1587.2882,60.0000,1647.2882,13587.2882,11940.0000,5.2067,PASS

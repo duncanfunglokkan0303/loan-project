@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "description": "Frozen input manifest for the loan plan / payment check workflow (manifest freeze over ALL inputs).",
+  "files": {
+    "plans": "f888fabb55800a4d8159a75317d220f205bde18458943f548d4482d4563a07a4",
+    "affordability": "1ba54ec4f82cd30ec3d55b2d7c1a28b0a5d0cf7c3897623dcf01f3f342162b55",
+    "loans": "6106679895e219edf64c1dc34ac601353423f90541377544650dd288f35d1a4b",
+    "batch": "0daec7de3ceb33c83e66917a42451f3f39edb9e48be3de0975726d49d6887065",
+    "rules": "656b5af477d779d7f5a7ac8c7662975f37c5d9636a4313543cae5c47f384bc51"
+  }
+}
